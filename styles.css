@@ -1,0 +1,538 @@
+:root {
+  --font-serif: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ring-circumference: 615.752;
+}
+
+html[data-theme="parchment"] {
+  --bg: #ede1c7;
+  --bg-radial: radial-gradient(circle at top, #f7eed9 0%, #e5d4b0 100%);
+  --card: #faf3e3;
+  --card-inset: #f2e6cb;
+  --border: #bfa36f;
+  --border-strong: #8d6d35;
+  --ink: #2b2016;
+  --muted: #6c5842;
+  --gold: #b8841f;
+  --gold-bright: #d9a441;
+  --accent-quest: #2b4c38;
+  --accent-break: #3b5875;
+  --btn-primary-bg: #2b4c38;
+  --btn-primary-ink: #fdf6e4;
+  --btn-primary-hover: #213b2b;
+  --track: rgba(141, 109, 53, 0.2);
+  --glow: rgba(201, 151, 44, 0.35);
+  --shadow: 0 14px 36px rgba(58, 40, 18, 0.14);
+}
+
+html[data-theme="rivendell"] {
+  --bg: #0e1612;
+  --bg-radial: radial-gradient(circle at top, #18261f 0%, #0b110e 100%);
+  --card: #14201a;
+  --card-inset: #1a2a22;
+  --border: #5f4b27;
+  --border-strong: #c9972c;
+  --ink: #f1e6cf;
+  --muted: #a99e87;
+  --gold: #d9a83e;
+  --gold-bright: #f2cb68;
+  --accent-quest: #d9a83e;
+  --accent-break: #7fa7c9;
+  --btn-primary-bg: #b98723;
+  --btn-primary-ink: #13110c;
+  --btn-primary-hover: #d19b2e;
+  --track: rgba(229, 185, 76, 0.16);
+  --glow: rgba(242, 203, 104, 0.35);
+  --shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="mordor"] {
+  --bg: #0d0807;
+  --bg-radial: radial-gradient(circle at top, #2c100a 0%, #130908 48%, #080505 100%);
+  --card: #150d0c;
+  --card-inset: #1f1210;
+  --border: #542418;
+  --border-strong: #b83c14;
+  --ink: #f3e3d3;
+  --muted: #b59384;
+  --gold: #f06418;
+  --gold-bright: #ff9a2e;
+  --accent-quest: #e24a18;
+  --accent-break: #9e5a47;
+  --btn-primary-bg: #a82810;
+  --btn-primary-ink: #fff2e6;
+  --btn-primary-hover: #c73416;
+  --track: rgba(240, 100, 24, 0.16);
+  --glow: rgba(255, 94, 20, 0.5);
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 28px rgba(184, 60, 20, 0.14);
+}
+
+html[data-theme="mordor"] .ornament {
+  text-shadow: 0 0 10px var(--glow);
+}
+
+html[data-theme="mordor"] #ring-gold-grad stop:nth-child(1) {
+  stop-color: #ffb347;
+}
+
+html[data-theme="mordor"] #ring-gold-grad stop:nth-child(2) {
+  stop-color: #f05118;
+}
+
+html[data-theme="mordor"] #ring-gold-grad stop:nth-child(3) {
+  stop-color: #8f1708;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg-radial);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  display: flex;
+  justify-content: center;
+  padding:
+    calc(1.75rem + env(safe-area-inset-top))
+    calc(1rem + env(safe-area-inset-right))
+    calc(2.5rem + env(safe-area-inset-bottom))
+    calc(1rem + env(safe-area-inset-left));
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.shell {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.masthead-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ornament {
+  font-size: 1.5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  font-size: 1.55rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+.subtitle {
+  margin: 0.1rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow), inset 0 0 0 4px var(--card), inset 0 0 0 5px var(--border);
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+  background: var(--card-inset);
+  padding: 0.35rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.mode-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.55rem 0.5rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-tab:hover {
+  color: var(--ink);
+}
+
+.mode-tab.is-active {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--border-strong);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.dial-container {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 1.5rem auto 1.25rem;
+  display: grid;
+  place-items: center;
+}
+
+.ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bezel {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.25;
+  opacity: 0.65;
+}
+
+.ring-ticks {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  stroke-dasharray: 2 14;
+  opacity: 0.55;
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 11;
+}
+
+.ring-progress {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-dasharray: var(--ring-circumference);
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.25s linear, filter 0.3s ease;
+}
+
+.dial-container.is-running .ring-progress {
+  filter: drop-shadow(0 0 8px var(--glow));
+}
+
+.dial-readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.mode-caption {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.time-display {
+  font-family: var(--font-serif);
+  font-size: 3.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin: 0.2rem 0 0.35rem;
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background: var(--card-inset);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.dial-container.is-running .status-badge {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  appearance: none;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+  border: 1px solid var(--border-strong);
+  transition: transform 0.1s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible,
+.mode-tab:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  border-color: var(--border-strong);
+  min-width: 140px;
+}
+
+.btn-primary:hover {
+  background: var(--btn-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--card-inset);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn-sm {
+  font-size: 0.82rem;
+  padding: 0.4rem 0.85rem;
+  min-width: 0;
+}
+
+.shortcut-hint {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0.85rem 0 0;
+}
+
+kbd {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: var(--card-inset);
+  border: 1px solid var(--border);
+}
+
+.settings-panel {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.settings-panel summary {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.settings-panel summary:hover {
+  color: var(--ink);
+}
+
+.settings-form {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card-inset);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+}
+
+.checkbox-field {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.settings-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.settings-feedback {
+  font-size: 0.82rem;
+  color: var(--gold);
+  font-style: italic;
+}
+
+.log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.log-summary {
+  margin: 0.1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.quest-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.quest-log-empty {
+  padding: 0.85rem;
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.9rem;
+  background: var(--card-inset);
+  border-radius: 8px;
+  border: 1px dashed var(--border);
+}
+
+.quest-log-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--card-inset);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.quest-log-mode {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+.quest-log-meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .shortcut-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .mode-tabs,
+  .settings-form {
+    grid-template-columns: 1fr;
+  }
+
+  .dial-container {
+    width: 230px;
+    height: 230px;
+  }
+
+  .time-display {
+    font-size: 2.7rem;
+  }
+}

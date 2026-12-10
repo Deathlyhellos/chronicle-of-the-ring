@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="parchment">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="theme-color-meta" name="theme-color" content="#ede1c7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Chronicle of the Ring — Focus Timer</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="masthead-title">
+        <span class="ornament" aria-hidden="true">&#10022;</span>
+        <div>
+          <h1>Chronicle of the Ring</h1>
+          <p class="subtitle">A Middle-earth Focus Timer</p>
+        </div>
+      </div>
+      <div class="masthead-actions">
+        <button
+          id="install-btn"
+          class="btn btn-secondary btn-sm"
+          type="button"
+          hidden
+        >
+          Install App
+        </button>
+        <button
+          id="theme-toggle"
+          class="btn btn-ghost"
+          type="button"
+          aria-label="Switch between Shire Parchment, Rivendell Night, and Mordor Ash themes"
+        >
+          Rivendell Night
+        </button>
+      </div>
+    </header>
+
+    <section class="card timer-card" aria-label="Pomodoro Timer">
+      <div class="mode-tabs" role="tablist" aria-label="Timer modes">
+        <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-mode="focus">
+          Tending the Shire
+        </button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="shortBreak">
+          Second Breakfast
+        </button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="longBreak">
+          Green Dragon Rest
+        </button>
+      </div>
+
+      <div id="dial-container" class="dial-container">
+        <svg class="ring-svg" viewBox="0 0 260 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="ring-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7dc88" />
+              <stop offset="50%" stop-color="#c9972c" />
+              <stop offset="100%" stop-color="#8b6211" />
+            </linearGradient>
+          </defs>
+          <!-- Outer decorative rune-inspired bezel -->
+          <circle class="ring-bezel" cx="130" cy="130" r="118" />
+          <circle class="ring-ticks" cx="130" cy="130" r="112" />
+          <!-- Base track -->
+          <circle class="ring-track" cx="130" cy="130" r="98" />
+          <!-- Active progress band -->
+          <circle
+            id="ring-progress"
+            class="ring-progress"
+            cx="130"
+            cy="130"
+            r="98"
+            stroke="url(#ring-gold-grad)"
+          />
+        </svg>
+
+        <div class="dial-readout">
+          <span id="mode-caption" class="mode-caption">Tending the Shire</span>
+          <time id="time-display" class="time-display" aria-live="off">25:00</time>
+          <span id="status-badge" class="status-badge">Ready</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="start-pause-btn" class="btn btn-primary" type="button">
+          Begin Quest
+        </button>
+        <button id="reset-btn" class="btn btn-secondary" type="button">
+          Reset
+        </button>
+        <button id="skip-btn" class="btn btn-secondary" type="button">
+          Skip
+        </button>
+      </div>
+
+      <p class="shortcut-hint">
+        Shortcuts: <kbd>Space</kbd> Begin / Pause &middot; <kbd>R</kbd> Reset
+      </p>
+
+      <details class="settings-panel">
+        <summary>Council Settings (Intervals &amp; Chime)</summary>
+        <form id="settings-form" class="settings-form">
+          <label class="field">
+            <span><span data-mode-label="focus">Tending the Shire</span> (min)</span>
+            <input id="input-focus" type="number" min="1" max="180" value="25" required />
+          </label>
+          <label class="field">
+            <span><span data-mode-label="shortBreak">Second Breakfast</span> (min)</span>
+            <input id="input-short-break" type="number" min="1" max="60" value="5" required />
+          </label>
+          <label class="field">
+            <span><span data-mode-label="longBreak">Green Dragon Rest</span> (min)</span>
+            <input id="input-long-break" type="number" min="1" max="90" value="15" required />
+          </label>
+          <label class="checkbox-field">
+            <input id="input-sound" type="checkbox" checked />
+            <span>Sound Elven chime on completion</span>
+          </label>
+          <div class="settings-actions">
+            <button class="btn btn-primary btn-sm" type="submit">Save Settings</button>
+            <span id="settings-feedback" class="settings-feedback" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </details>
+    </section>
+
+    <section class="card log-card" aria-label="Quest Log">
+      <div class="log-header">
+        <div>
+          <h2>Quest Log</h2>
+          <p id="log-summary" class="log-summary">0 completed sessions</p>
+        </div>
+        <button id="clear-log-btn" class="btn btn-ghost btn-sm" type="button">
+          Clear Log
+        </button>
+      </div>
+      <ul id="quest-log-list" class="quest-log-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
